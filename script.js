@@ -62,6 +62,39 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.section').forEach(section => {
         observer.observe(section);
     });
+
+    // Theme toggle: persist theme in localStorage and respect prefers-color-scheme
+    const themeToggle = document.getElementById('theme-toggle');
+    const applyTheme = (theme) => {
+        if (theme === 'dark') {
+            document.body.classList.add('dark-theme');
+            if (themeToggle) {
+                themeToggle.setAttribute('aria-pressed', 'true');
+                const ic = themeToggle.querySelector('i'); if (ic) ic.className = 'fas fa-sun';
+            }
+        } else {
+            document.body.classList.remove('dark-theme');
+            if (themeToggle) {
+                themeToggle.setAttribute('aria-pressed', 'false');
+                const ic = themeToggle.querySelector('i'); if (ic) ic.className = 'fas fa-moon';
+            }
+        }
+    };
+
+    const saved = localStorage.getItem('theme');
+    if (saved) {
+        applyTheme(saved);
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        applyTheme('dark');
+    }
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.classList.toggle('dark-theme');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            applyTheme(isDark ? 'dark' : 'light');
+        });
+    }
 });
 
 console.log('CV Jeison Amell cargado');

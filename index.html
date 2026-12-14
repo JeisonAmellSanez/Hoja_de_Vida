@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jeison Amell - Hoja de Vida</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
@@ -13,7 +14,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container px-4">
             <a class="navbar-brand" href="#"><i class="fas fa-code me-2"></i>Jeison Amell</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
@@ -25,28 +26,56 @@
                     <li class="nav-item"><a class="nav-link" href="#proyectos">Proyectos</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
                 </ul>
+                <div class="d-flex ms-3 align-items-center">
+                    <a href="#" class="btn btn-outline-light btn-sm btn-cv" role="button" aria-label="Descargar CV">Descargar CV</a>
+                    <button id="theme-toggle" class="btn btn-outline-light btn-sm ms-2" aria-pressed="false" aria-label="Cambiar tema">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
             </div>
         </div>
     </nav>
 
     <!-- Hero Header -->
     <header class="hero-header">
-        <div class="container text-center">
-            <div class="profile-img mb-4">
-                <i class="fas fa-user-circle"></i>
-            </div>
-            <h1 class="animate-title">Jeison Arturo Amell Sanez</h1>
-            <p class="lead"><i class="fas fa-laptop-code me-2"></i>Estudiante de Ingeniería de Software | Desarrollador Junior</p>
-            <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
-                <a href="mailto:amelljeison@gmail.com" class="btn btn-light">
-                    <i class="fas fa-envelope me-2"></i>Email
-                </a>
-                <a href="tel:+573018049185" class="btn btn-outline-light">
-                    <i class="fas fa-phone me-2"></i>+57 301 804 9185
-                </a>
-                <a href="https://github.com/JeisonAmellSanez" target="_blank" class="btn btn-dark">
-                    <i class="fab fa-github me-2"></i>GitHub
-                </a>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 hero-content text-start">
+                    <h1 class="animate-title">Jeison Arturo Amell Sanez</h1>
+                    <p class="lead"><i class="fas fa-laptop-code me-2"></i>Estudiante de Ingeniería de Software · Desarrollador web y de aplicaciones · Soporte técnico y redes</p>
+                    <p class="text-muted mb-4"><i class="fas fa-map-marker-alt me-2"></i>San Pedro, Sucre, Colombia</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="mailto:amelljeison@gmail.com" class="btn btn-light">
+                            <i class="fas fa-envelope me-2"></i>Email
+                        </a>
+                        <a href="tel:+573018049185" class="btn btn-outline-light">
+                            <i class="fas fa-phone me-2"></i>+57 301 804 9185
+                        </a>
+                        <a href="https://github.com/JeisonAmellSanez" target="_blank" rel="noopener" class="btn btn-dark">
+                            <i class="fab fa-github me-2"></i>GitHub
+                        </a>
+                        <a href="https://linkedin.com/in/jeison-arturo-amell-sanez-78056a394" target="_blank" rel="noopener" class="btn btn-outline-light">
+                            <i class="fab fa-linkedin me-2"></i>LinkedIn
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="hero-card card p-4 shadow-sm text-center">
+                        <div class="profile-img mb-3">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <h5 class="mb-1">Jeison Arturo</h5>
+                        <p class="text-muted small mb-3">Desarrollador web y de aplicaciones</p>
+                        <div class="d-flex justify-content-center gap-2 mb-3">
+                            <a href="#proyectos" class="btn btn-primary btn-sm">Proyectos</a>
+                            <a href="#contacto" class="btn btn-outline-primary btn-sm">Contactar</a>
+                        </div>
+                        <div class="d-flex justify-content-center gap-3 mt-2">
+                            <a href="https://github.com/JeisonAmellSanez" target="_blank" rel="noopener" class="text-dark" aria-label="GitHub"><i class="fab fa-github fa-lg"></i></a>
+                            <a href="https://linkedin.com/in/jeison-arturo-amell-sanez-78056a394" target="_blank" rel="noopener" class="text-dark" aria-label="LinkedIn"><i class="fab fa-linkedin fa-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
@@ -59,29 +88,35 @@
                 <h2 class="section-title text-center d-block mx-auto">Sobre Mí</h2>
                 <div class="card">
                     <div class="card-body">
-                        <p class="lead text-muted mb-4">
-                            Estudiante de Ingeniería de Software de 26 años, actualmente cursando 7° semestre. 
-                            Persona alegre, enfocada y con gran capacidad para trabajar en equipo. Me caracterizo 
-                            por ser amigable y tener una rápida curva de aprendizaje. Apasionado por el desarrollo 
-                            de aplicaciones móviles y web.
-                        </p>
+                            <p class="lead text-muted mb-4">
+                                Estudiante de 9.º semestre de Ingeniería de Software en la Universidad de Cartagena, con experiencia
+                                en desarrollo web y de aplicaciones, además de trabajo técnico en redes, soporte y mantenimiento.
+                            </p>
+                            <p class="mb-3">
+                                Desarrollo sitios web y aplicaciones a la medida de forma independiente, usando tecnologías como
+                                Laravel, Node.js, Flutter y JavaScript. Desde 2021 también brindo soporte técnico y he atendido
+                                a más de 100 clientes.
+                            </p>
+                            <p class="mb-0">
+                                Busco seguir fortaleciendo mis conocimientos, aportar soluciones innovadoras y liderar equipos de trabajo.
+                            </p>
                         <div class="row g-3">
                             <div class="col-md-4">
                                 <div class="info-box">
-                                    <i class="fas fa-birthday-cake d-block mb-2"></i>
-                                    <strong>26 años</strong>
+                                    <i class="fas fa-graduation-cap d-block mb-2"></i>
+                                    <strong>9.º semestre</strong>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="info-box">
-                                    <i class="fas fa-graduation-cap d-block mb-2"></i>
-                                    <strong>7° Semestre</strong>
+                                    <i class="fas fa-users d-block mb-2"></i>
+                                    <strong>+100 clientes atendidos</strong>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="info-box">
                                     <i class="fas fa-map-marker-alt d-block mb-2"></i>
-                                    <strong>Colombia</strong>
+                                    <strong>San Pedro, Sucre</strong>
                                 </div>
                             </div>
                         </div>
@@ -90,52 +125,72 @@
             </div>
         </section>
 
+
         <!-- Experiencia -->
         <section id="experiencia" class="section bg-light">
             <div class="container px-4">
-                <h2 class="section-title text-center d-block mx-auto">Experiencia y Proyectos</h2>
-                <div class="row g-4">
-                    <div class="col-lg-6">
-                        <div class="card h-100">
-                            <div class="card-body">
-                                <div class="d-flex align-items-center mb-3">
-                                    <div class="icon-box bg-gradient-primary text-white">
-                                        <i class="fab fa-flutter"></i>
+                <h2 class="section-title text-center d-block mx-auto">Experiencia</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon bg-gradient-primary"><i class="fas fa-code"></i></div>
+                        <div class="timeline-content">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <h5 class="mb-1">Desarrollador de software independiente</h5>
+                                            <small class="text-muted">Desarrollo de software</small>
+                                        </div>
+                                        <div class="timeline-date"><small><i class="far fa-calendar-alt me-1"></i>2025 - Actualidad</small></div>
                                     </div>
-                                    <div class="ms-3">
-                                        <h5 class="mb-0">Desarrollador Flutter</h5>
-                                        <small class="text-muted">Proyectos Personales</small>
-                                    </div>
+                                    <ul class="mb-0">
+                                        <li>Desarrollo de aplicaciones y páginas web a la medida para clientes.</li>
+                                        <li>Creación de sitios web responsivos con HTML, CSS, JavaScript y Bootstrap 5.</li>
+                                    </ul>
                                 </div>
-                                <p class="text-muted mb-2"><small><i class="far fa-calendar-alt me-1"></i>2023 - Presente</small></p>
-                                <ul class="mb-0">
-                                    <li>Desarrollo de apps móviles en Flutter</li>
-                                    <li>Interfaces responsivas y atractivas</li>
-                                    <li>Control de versiones en GitHub</li>
-                                    <li>Buenas prácticas de programación</li>
-                                </ul>
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-6">
-                        <div class="card h-100">
-                            <div class="card-body">
-                                <div class="d-flex align-items-center mb-3">
-                                    <div class="icon-box bg-gradient-success text-white">
-                                        <i class="fas fa-code"></i>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon bg-gradient-success"><i class="fas fa-network-wired"></i></div>
+                        <div class="timeline-content">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <h5 class="mb-1">Técnico en redes y soporte informático</h5>
+                                            <small class="text-muted">Independiente</small>
+                                        </div>
+                                        <div class="timeline-date"><small><i class="far fa-calendar-alt me-1"></i>2021 - Actualidad</small></div>
                                     </div>
-                                    <div class="ms-3">
-                                        <h5 class="mb-0">Desarrollo Web Full Stack</h5>
-                                        <small class="text-muted">Proyectos Académicos</small>
-                                    </div>
+                                    <ul class="mb-0">
+                                        <li>Mantenimiento, instalación y configuración de hardware y software en computadores portátiles, celulares y cámaras de seguridad.</li>
+                                        <li>Configuración de routers y redes, e instalación de aplicaciones.</li>
+                                        <li>Asesoría técnica a más de 100 clientes y desarrollo de proyectos con Arduino.</li>
+                                    </ul>
                                 </div>
-                                <p class="text-muted mb-2"><small><i class="far fa-calendar-alt me-1"></i>2021 - Presente</small></p>
-                                <ul class="mb-0">
-                                    <li>HTML, CSS, Bootstrap, JavaScript</li>
-                                    <li>PHP y MySQL</li>
-                                    <li>Java y Dart</li>
-                                    <li>Trabajo en equipo</li>
-                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon bg-gradient-warning"><i class="fas fa-user-tie"></i></div>
+                        <div class="timeline-content">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <h5 class="mb-1">Instalador de internet por fibra óptica</h5>
+                                            <small class="text-muted">Acanet Servicios</small>
+                                        </div>
+                                        <div class="timeline-date"><small>Periodo por completar</small></div>
+                                    </div>
+                                    <ul class="mb-0">
+                                        <li>Instalación de internet por fibra óptica y configuración de routers.</li>
+                                        <li>Realización de 3 a 5 instalaciones diarias.</li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -155,7 +210,7 @@
                                     <i class="fas fa-university"></i>
                                 </div>
                                 <h5>Ingeniería de Software</h5>
-                                <p class="text-primary fw-bold mb-1">Universidad - 7° Semestre</p>
+                                <p class="text-primary fw-bold mb-1">Universidad de Cartagena · 9.º semestre</p>
                                 <p class="text-muted mb-0"><small><i class="far fa-calendar-alt me-2"></i>2023 - Presente</small></p>
                             </div>
                         </div>
@@ -167,7 +222,7 @@
                                     <i class="fas fa-laptop-code"></i>
                                 </div>
                                 <h5>Ingeniería de Sistemas</h5>
-                                <p class="text-info fw-bold mb-1">Universidad - 4 Semestres</p>
+                                <p class="text-info fw-bold mb-1">Corposucre · estudios no finalizados</p>
                                 <p class="text-muted mb-0"><small><i class="far fa-calendar-alt me-2"></i>2017 - 2019</small></p>
                             </div>
                         </div>
@@ -184,70 +239,40 @@
                     <div class="card-body">
                         <div class="row g-4">
                             <div class="col-md-6">
-                                <div class="skill-item">
-                                    <div class="d-flex justify-content-between mb-2">
-                                        <span class="fw-bold"><i class="fab fa-flutter text-primary me-2"></i>Flutter & Dart</span>
-                                        <span class="badge bg-primary">85%</span>
-                                    </div>
-                                    <div class="progress">
-                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 85%"></div>
-                                    </div>
-                                </div>
+                                <h5><i class="fas fa-code text-primary me-2"></i>Lenguajes</h5>
+                                <p class="mb-0">Java, PHP, JavaScript, HTML y CSS</p>
                             </div>
                             <div class="col-md-6">
-                                <div class="skill-item">
-                                    <div class="d-flex justify-content-between mb-2">
-                                        <span class="fw-bold"><i class="fab fa-html5 text-danger me-2"></i>HTML/CSS/Bootstrap</span>
-                                        <span class="badge bg-danger">90%</span>
-                                    </div>
-                                    <div class="progress">
-                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 90%"></div>
-                                    </div>
-                                </div>
+                                <h5><i class="fas fa-layer-group text-primary me-2"></i>Frameworks y librerías</h5>
+                                <p class="mb-0">Laravel, Node.js, Flutter, Bootstrap 5; nociones de React y Express</p>
                             </div>
                             <div class="col-md-6">
-                                <div class="skill-item">
-                                    <div class="d-flex justify-content-between mb-2">
-                                        <span class="fw-bold"><i class="fab fa-js text-warning me-2"></i>JavaScript</span>
-                                        <span class="badge bg-warning">80%</span>
-                                    </div>
-                                    <div class="progress">
-                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 80%"></div>
-                                    </div>
-                                </div>
+                                <h5><i class="fas fa-database text-primary me-2"></i>Bases de datos</h5>
+                                <p class="mb-0">MySQL, PostgreSQL y MongoDB</p>
                             </div>
                             <div class="col-md-6">
-                                <div class="skill-item">
-                                    <div class="d-flex justify-content-between mb-2">
-                                        <span class="fw-bold"><i class="fas fa-database text-info me-2"></i>PHP & MySQL</span>
-                                        <span class="badge bg-info">75%</span>
-                                    </div>
-                                    <div class="progress">
-                                        <div class="progress-bar bg-info" role="progressbar" style="width: 75%"></div>
-                                    </div>
-                                </div>
+                                <h5><i class="fas fa-toolbox text-primary me-2"></i>Herramientas de desarrollo</h5>
+                                <p class="mb-0">Git, GitHub, VS Code, Android Studio, Postman, XAMPP y VirtualBox</p>
                             </div>
                             <div class="col-md-6">
-                                <div class="skill-item">
-                                    <div class="d-flex justify-content-between mb-2">
-                                        <span class="fw-bold"><i class="fab fa-java text-danger me-2"></i>Java</span>
-                                        <span class="badge bg-danger">75%</span>
-                                    </div>
-                                    <div class="progress">
-                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 75%"></div>
-                                    </div>
-                                </div>
+                                <h5><i class="fas fa-pen-ruler text-primary me-2"></i>Diseño</h5>
+                                <p class="mb-0">Figma y Canva</p>
                             </div>
                             <div class="col-md-6">
-                                <div class="skill-item">
-                                    <div class="d-flex justify-content-between mb-2">
-                                        <span class="fw-bold"><i class="fab fa-github text-dark me-2"></i>Git/GitHub</span>
-                                        <span class="badge bg-dark">85%</span>
-                                    </div>
-                                    <div class="progress">
-                                        <div class="progress-bar bg-dark" role="progressbar" style="width: 85%"></div>
-                                    </div>
-                                </div>
+                                <h5><i class="fas fa-chart-column text-primary me-2"></i>Ofimática y datos</h5>
+                                <p class="mb-0">Excel, Power BI, Word, PowerPoint e iSpring Suite</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-network-wired text-primary me-2"></i>Redes</h5>
+                                <p class="mb-0">TCP/IP, DHCP, DNS, VPN, MikroTik, Cisco Packet Tracer, antenas P2P, fibra óptica y configuración de routers</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-desktop text-primary me-2"></i>Sistemas operativos</h5>
+                                <p class="mb-0">Windows, Linux (Linux Mint, elementary OS y Kali Linux), macOS y Android</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-microchip text-primary me-2"></i>Hardware</h5>
+                                <p class="mb-0">Arduino, Raspberry Pi, CCTV/DVR, cámaras de seguridad, mantenimiento y reparación de equipos</p>
                             </div>
                         </div>
                     </div>
@@ -266,13 +291,13 @@
                                 <div class="icon-box bg-gradient-primary text-white mb-3">
                                     <i class="fab fa-flutter"></i>
                                 </div>
-                                <h5>Aplicaciones Flutter</h5>
+                                <h5>Sitio web profesional para Paula Fernández, abogada</h5>
                                 <p class="text-muted mb-3">
-                                    Desarrollo de apps móviles multiplataforma. Interfaces modernas, 
-                                    gestión de estado, consumo de APIs y almacenamiento local.
+                                    Diseño y desarrollo completo de un sitio web profesional para una abogada.
                                 </p>
-                                <a href="https://github.com/JeisonAmellSanez" target="_blank" class="project-btn">
-                                    <i class="fab fa-github me-2"></i>Ver en GitHub
+                                <p class="mb-3"><strong>Tecnologías:</strong> HTML, CSS, JavaScript y Bootstrap 5</p>
+                                <a href="https://paulafernandezabogada.com" target="_blank" rel="noopener" class="project-btn">
+                                    <i class="fas fa-globe me-2"></i>Visitar sitio web
                                 </a>
                             </div>
                         </div>
@@ -283,12 +308,12 @@
                                 <div class="icon-box bg-gradient-success text-white mb-3">
                                     <i class="fas fa-globe"></i>
                                 </div>
-                                <h5>Proyectos Web</h5>
+                                <h5>Aplicaciones académicas</h5>
                                 <p class="text-muted mb-3">
-                                    Sitios web y sistemas con HTML, CSS, Bootstrap, JavaScript, 
-                                    PHP y MySQL. Interfaces responsivas y funcionalidades backend.
+                                    Desarrollo de aplicaciones funcionales con base de datos en proyectos académicos.
                                 </p>
-                                <a href="https://github.com/JeisonAmellSanez" target="_blank" class="project-btn">
+                                <p class="mb-3"><strong>Tecnologías:</strong> Laravel, Flutter y Node.js</p>
+                                <a href="https://github.com/JeisonAmellSanez" target="_blank" rel="noopener" class="project-btn">
                                     <i class="fab fa-github me-2"></i>Ver Repositorios
                                 </a>
                             </div>
@@ -316,7 +341,7 @@
                                 <div class="info-box">
                                     <i class="fas fa-flag text-primary me-2 fs-5"></i>
                                     <strong>Inglés</strong>
-                                    <span class="badge bg-info ms-2">Intermedio</span>
+                                    <span class="badge bg-info ms-2">Básico · cursando nivel 4</span>
                                 </div>
                             </div>
                         </div>
@@ -342,6 +367,9 @@
                             <a href="https://github.com/JeisonAmellSanez" target="_blank" class="btn btn-outline-light">
                                 <i class="fab fa-github me-2"></i>GitHub
                             </a>
+                            <a href="https://linkedin.com/in/jeison-arturo-amell-sanez-78056a394" target="_blank" rel="noopener" class="btn btn-outline-light">
+                                <i class="fab fa-linkedin me-2"></i>LinkedIn
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -355,7 +383,7 @@
             <p class="mb-2 fw-bold">&copy; <span id="year"></span> Jeison Arturo Amell Sanez</p>
             <p class="small mb-3">Todos los derechos reservados</p>
             <div>
-                <a href="https://github.com/JeisonAmell" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://github.com/JeisonAmellSanez" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
                 <a href="mailto:amelljeison@gmail.com"><i class="fas fa-envelope"></i></a>
             </div>
         </div>

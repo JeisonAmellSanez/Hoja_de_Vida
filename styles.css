@@ -7,7 +7,7 @@
 :root {
     --primary: #1e3c72;
     --primary-light: #2a5298;
-    --accent: #00d4ff;
+    --accent: #06b6d4;
     --dark: #0f2027;
     --light: #f8f9fa;
     --text: #333;
@@ -18,6 +18,40 @@
     --transition: all 0.3s ease;
     --radius: 12px;
     --radius-lg: 20px;
+    /* Spacing scale */
+    --space-xxs: 4px;
+    --space-xs: 8px;
+    --space-sm: 10px;
+    --space-md: 16px;
+    --space-lg: 28px;
+    --space-xl: 40px;
+
+    /* Type scale */
+    --fs-sm: 0.82rem;
+    --fs-md: 0.95rem;
+    --fs-lg: 1.125rem;
+    --fs-xl: 1.4rem;
+
+    /* Component tokens */
+    --btn-radius: 12px;
+    --badge-bg: var(--primary);
+    --badge-color: var(--white);
+
+    /* Layout tokens */
+    --container-max: 1100px;
+    --body-bg: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    --hero-bg: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    --container-bg: var(--white);
+    --card-bg: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,250,0.95));
+    /* Extended color tokens */
+    --accent-rgb: 6,182,212;
+    --success: #11998e;
+    --success-2: #38ef7d;
+    --danger: #ef4444;
+    --neutral: #f8f9fa;
+    --muted: #94a3b8;
+    --gradient-primary-start: #667eea;
+    --gradient-primary-end: #764ba2;
 }
 
 * {
@@ -32,12 +66,18 @@ html {
 }
 
 body {
-    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     line-height: 1.6;
     color: var(--text);
-    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    background: var(--body-bg);
     min-height: 100vh;
     padding-top: 70px;
+    transition: background 300ms ease, color 300ms ease;
+}
+
+/* Tipografías para títulos */
+h1, h2, .section-title {
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
 }
 
 /* --- Navegación --- */
@@ -56,6 +96,87 @@ body {
 
 .navbar-brand i {
     color: var(--accent);
+}
+
+/* Ensure navbar links are readable on the dark header */
+.navbar .nav-link {
+    color: rgba(255,255,255,0.92) !important;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--accent) !important;
+}
+
+/* Strong overrides to fix contrast issues found in checks */
+.hero-header h1 {
+    color: var(--white) !important;
+}
+
+/* Ensure cards inside the main container use card-bg and readable text */
+.container-main .card,
+.container-main .card .card-body {
+    background: var(--card-bg) !important;
+    color: var(--text) !important;
+}
+
+/* Primary/project buttons must show white text over colored backgrounds */
+.project-btn, .btn-primary {
+    color: var(--white) !important;
+}
+
+/* Badges should use the badge color token for consistent contrast */
+.badge {
+    color: var(--badge-color) !important;
+}
+
+/* Badge text contrast by background type (Bootstrap utility classes) */
+.badge.bg-warning,
+.badge.bg-info {
+    color: #111827 !important;
+}
+
+.badge.bg-dark,
+.badge.bg-primary,
+.badge.bg-danger,
+.badge.bg-success {
+    color: #ffffff !important;
+}
+
+/* Explicit per-theme card backgrounds to avoid mismatches between variables and computed backgrounds */
+body:not(.dark-theme) .container-main .card,
+body:not(.dark-theme) .container-main .card .card-body {
+    background: #ffffff !important;
+    color: #111827 !important; /* dark text for light cards */
+}
+
+body.dark-theme .container-main .card,
+body.dark-theme .container-main .card .card-body {
+    background: #071025 !important;
+    color: #e6eef6 !important; /* light text for dark cards */
+}
+
+/* Ensure content inside the white container uses text token for legibility */
+.container-main {
+    color: var(--text);
+}
+
+/* Buttons that were outline-light can become invisible on white backgrounds; invert on container */
+.container-main .btn-outline-light {
+    color: var(--dark);
+    border-color: rgba(0,0,0,0.08);
+}
+
+/* Muted text in dark theme should be lighter */
+.dark-theme .text-muted { color: var(--text-light) !important; }
+
+/* Links inside cards should be visible */
+.card a { color: var(--primary); }
+.dark-theme .card a { color: var(--accent); }
+
+.btn-cv {
+    border-radius: 30px;
+    padding: 6px 12px;
+    font-weight: 600;
 }
 
 .nav-link {
@@ -86,13 +207,43 @@ body {
     color: var(--accent) !important;
 }
 
+/* Improve nav hit area and smooth underline */
+.nav-link {
+    padding: calc(var(--space-xs) * 1.5) calc(var(--space-md)) !important;
+}
+
+/* Subtle hover scale for icons and interactive elements */
+.icon-box, .project-btn, .btn, .info-box {
+    transition: transform 220ms cubic-bezier(.2,.9,.3,1), box-shadow 220ms ease, background 220ms ease;
+}
+
+.icon-box:hover, .project-btn:hover, .btn:hover, .info-box:hover {
+    transform: translateY(-4px) scale(1.01);
+}
+
 /* --- Header Hero --- */
 .hero-header {
-    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    background: var(--hero-bg);
     position: relative;
     padding: 100px 0 120px;
     margin-top: -70px;
     overflow: hidden;
+}
+
+.hero-content .lead {
+    color: rgba(255,255,255,0.95);
+}
+
+.hero-card {
+    border-radius: 16px;
+    background: var(--card-bg);
+    transform: translateY(10px);
+}
+
+.hero-card .profile-img i{
+    font-size: 90px;
+    color: var(--primary-light);
+    text-shadow: none;
 }
 
 .hero-header::before {
@@ -116,10 +267,22 @@ body {
     transform: rotate(-10deg);
 }
 
+.profile-img {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(6,182,212,0.12), rgba(102,126,234,0.06));
+    border: 3px solid rgba(6,182,212,0.12);
+}
+
 .profile-img i {
-    font-size: 130px;
-    color: var(--white);
-    text-shadow: 0 0 40px rgba(0, 212, 255, 0.4);
+    font-size: 96px;
+    color: var(--primary-light);
+    text-shadow: 0 0 40px rgba(var(--accent-rgb), 0.25);
     animation: float 4s ease-in-out infinite;
 }
 
@@ -129,9 +292,9 @@ body {
 }
 
 .hero-header h1 {
-    font-size: 3rem;
+    font-size: 2.8rem;
     font-weight: 800;
-    color: var(--white);
+    color: var(--text);
     text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
     margin-bottom: 0.5rem;
 }
@@ -144,12 +307,12 @@ body {
 
 /* --- Botones --- */
 .btn {
-    border-radius: 50px;
-    padding: 12px 28px;
+    border-radius: var(--btn-radius);
+    padding: calc(var(--space-sm) + 2px) var(--space-lg);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    font-size: 0.9rem;
+    font-size: var(--fs-md);
     transition: var(--transition);
     border: none;
 }
@@ -157,6 +320,52 @@ body {
 .btn:hover {
     transform: translateY(-3px);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Focus styles for accessibility */
+.btn:focus-visible,
+.nav-link:focus-visible,
+.project-btn:focus-visible,
+.icon-box:focus-visible {
+    outline: 3px solid rgba(var(--accent-rgb), 0.25);
+    outline-offset: 4px;
+    box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.12);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* Dark theme overrides */
+.dark-theme {
+    --body-bg: linear-gradient(135deg, #030617 0%, #071023 50%, #0b1220 100%);
+    --hero-bg: linear-gradient(135deg, #021223 0%, #062233 50%, #082433 100%);
+    --container-bg: #071025;
+    --card-bg: linear-gradient(180deg, rgba(10,12,18,0.85), rgba(12,16,22,0.9));
+    --text: #e6eef6;
+    --text-light: rgba(230,238,246,0.7);
+    --dark: #061224;
+    --shadow: rgba(0, 0, 0, 0.6);
+    --shadow-lg: rgba(0, 0, 0, 0.7);
+}
+
+/* Buttons and badges tweaks for dark theme to ensure contrast */
+.dark-theme .btn-primary,
+.dark-theme .project-btn {
+    background: linear-gradient(90deg, var(--accent), var(--primary-light));
+    color: #071025;
+}
+
+.dark-theme .btn-light {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.dark-theme .badge {
+    background: var(--accent);
+    color: #021022;
 }
 
 .btn-light {
@@ -189,20 +398,97 @@ body {
     color: var(--dark);
 }
 
+/* --- Timeline: Experiencia --- */
+.timeline {
+    position: relative;
+    padding-left: 48px;
+    margin-top: 1rem;
+}
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--accent), var(--primary));
+    border-radius: 4px;
+}
+.timeline-item {
+    position: relative;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    margin-bottom: 22px;
+}
+.timeline-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex: 0 0 52px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    font-size: 18px;
+}
+.timeline-content {
+    flex: 1 1 auto;
+}
+.timeline-content .card {
+    border-radius: 12px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(16,24,40,0.04);
+}
+.timeline-content .card-body {
+    padding: 18px 20px;
+}
+.timeline-item .timeline-date {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+.timeline .icon-box { transform: none; }
+
+/* Color helpers for timeline icons */
+.bg-gradient-primary.timeline-icon { background: linear-gradient(90deg, var(--gradient-primary-start), var(--gradient-primary-end)); }
+.bg-gradient-success.timeline-icon { background: linear-gradient(90deg, var(--success), var(--success-2)); }
+.bg-gradient-warning.timeline-icon { background: linear-gradient(90deg, #f59e0b, #f97316); }
+.bg-gradient-info.timeline-icon { background: linear-gradient(90deg, #06b6d4, #3b82f6); }
+
+/* Hover and focus microinteraction */
+.timeline-content .card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(2,6,23,0.12); transition: var(--transition); }
+.timeline-content .card:focus-within { outline: 3px solid rgba(var(--accent-rgb), 0.12); }
+
+@media (max-width: 768px) {
+    .timeline { padding-left: 20px; }
+    .timeline::before { left: 10px; }
+    .timeline-item { gap: 12px; }
+    .timeline-icon { width: 42px; height: 42px; flex: 0 0 42px; font-size: 16px; }
+}
+
 .btn-primary {
     background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
 }
 
 /* --- Contenedor Principal --- */
 .container-main {
-    max-width: 1100px;
+    max-width: var(--container-max);
     margin: -40px auto 0;
-    background: var(--white);
+    background: var(--container-bg);
     border-radius: var(--radius-lg);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     overflow: hidden;
     position: relative;
     z-index: 10;
+}
+
+/* Reduce hero overlap on small screens */
+@media (max-width: 992px) {
+    .hero-header { padding-bottom: 60px; }
+    .container-main { margin-top: 0; border-radius: 0; }
+    .hero-card { margin-top: 20px; }
 }
 
 /* --- Secciones --- */
@@ -245,8 +531,13 @@ body {
     box-shadow: 0 15px 35px var(--shadow-lg);
 }
 
+/* Ensure readable text inside cards */
+.card, .card-body {
+    color: var(--text);
+}
+
 .card-body {
-    padding: 1.5rem;
+    padding: 1rem;
 }
 
 /* --- Iconos --- */
@@ -262,19 +553,19 @@ body {
 }
 
 .icon-box.bg-primary {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    background: linear-gradient(135deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
 }
 
 .icon-box.bg-success {
-    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    background: linear-gradient(135deg, var(--success) 0%, var(--success-2) 100%);
 }
 
 .icon-box.bg-gradient-primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
 }
 
 .icon-box.bg-gradient-success {
-    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    background: linear-gradient(135deg, var(--success) 0%, var(--success-2) 100%);
 }
 
 /* --- Progress Bars --- */
@@ -291,11 +582,26 @@ body {
     transition: width 1s ease;
 }
 
+/* Animated progress fill */
+.progress-bar {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    background-size: 200% 100%;
+    animation: progressShift 3s linear infinite;
+}
+
+@keyframes progressShift {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+}
+
 /* --- Badges --- */
 .badge {
-    padding: 0.4em 0.8em;
-    font-weight: 600;
-    font-size: 0.8rem;
+    padding: 0.35em 0.9em;
+    font-weight: 700;
+    font-size: 0.82rem;
+    background: var(--badge-bg);
+    color: var(--badge-color);
+    border-radius: 999px;
 }
 
 /* --- Info Boxes --- */
@@ -303,6 +609,7 @@ body {
     text-align: center;
     padding: 1.2rem;
     background: #f8f9fa;
+    color: #111827;
     border-radius: var(--radius);
     transition: var(--transition);
 }
@@ -311,6 +618,11 @@ body {
     background: var(--primary);
     color: var(--white);
     transform: translateY(-3px);
+}
+
+.dark-theme .info-box {
+    background: #0b1a2f;
+    color: #e6eef6;
 }
 
 .info-box i {
@@ -343,7 +655,7 @@ body {
     align-items: center;
     gap: 8px;
     padding: 10px 20px;
-    background: var(--primary);
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
     color: var(--white);
     border-radius: 50px;
     text-decoration: none;
@@ -389,12 +701,13 @@ body {
     .container-main {
         margin: 0;
         border-radius: 0;
+        padding: 0;
     }
-    
+
     .hero-header {
         padding: 80px 0 100px;
     }
-    
+
     .hero-header h1 {
         font-size: 2.2rem;
     }
@@ -421,6 +734,33 @@ body {
         padding: 10px 22px;
         font-size: 0.85rem;
     }
+    
+    /* Stack hero columns and center content */
+    .hero-header .row {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: var(--space-md);
+        align-items: center;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-card {
+        width: 100%;
+        margin-top: 12px;
+        transform: translateY(0);
+    }
+
+    .hero-card .profile-img i {
+        font-size: 110px;
+    }
+
+    .hero-content .d-flex .btn {
+        flex: 1 1 140px;
+        min-width: 120px;
+    }
 }
 
 @media (max-width: 576px) {
@@ -434,6 +774,12 @@ body {
     
     .section {
         padding: 35px 0;
+    }
+    
+    /* Buttons full width on very small screens */
+    .hero-content .d-flex .btn,
+    .card .d-flex .btn {
+        width: 100%;
     }
 }
 
